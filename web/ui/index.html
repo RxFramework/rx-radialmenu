@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>RX Radial</title>
+    
+    <link rel="stylesheet" href="../css/main.css" />
+    <script src="../js/vendor/jquery-3.6.0.min.js"></script>
+    <script src="../js/RadialMenu.js"></script>
+    <script src="../js/main.js" defer></script>
+</head>
+    <body>
+        <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+            <defs>
+                <filter id="rx-sector-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+        </svg>
+
+    
+    
+</body>
+</html>

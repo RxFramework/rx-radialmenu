@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap");
+
+:root {
+    --rx-primary: #f44336;
+    --rx-primary-dim: rgba(244, 67, 54, 0.22);
+    --rx-primary-glow: rgba(244, 67, 54, 0.45);
+    --rx-on-primary: #ffffff;
+    --rx-surface: #0f0d13;
+    --rx-surface-raised: #151a22;
+    --rx-surface-card: #1a1820;
+    --rx-surface-sector: #211f26;
+    --rx-surface-hover: #2b2930;
+    --rx-on-surface: #e8e4ea;
+    --rx-on-surface-muted: rgba(232, 228, 234, 0.55);
+    --rx-outline: rgba(255, 255, 255, 0.08);
+    --rx-outline-accent: rgba(244, 67, 54, 0.55);
+    --rx-success: #09ff00;
+    --rx-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --rx-shadow-glow: 0 0 32px var(--rx-primary-glow);
+    --font: "Exo 2", system-ui, sans-serif;
+    --menu-sector-font-size: 2.65px;
+    --menu-center-font-size: 2.35px;
+    --menu-icon-size: 11px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent !important;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+/* Dim backdrop when menu is open */
+.radial-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    background: radial-gradient(
+        circle at 50% 42%,
+        rgba(244, 67, 54, 0.06) 0%,
+        rgba(0, 0, 0, 0.35) 45%,
+        rgba(0, 0, 0, 0.65) 100%
+    );
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.radial-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+div.menuHolder {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    filter: drop-shadow(var(--rx-shadow-lg)) drop-shadow(var(--rx-shadow-glow));
+    z-index: 2;
+}
+
+/* Decorative outer ring */
+.menuHolder::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid var(--rx-outline);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.menuHolder::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 67, 54, 0.12);
+    pointer-events: none;
+}
+
+svg.icons {
+    display: none;
+}
+
+svg.menu {
+    position: absolute;
+    overflow: visible;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    transform-origin: center center;
+}
+
+svg.menu.inner {
+    transform: scale(0.72) rotate(-8deg);
+    opacity: 0;
+    visibility: hidden;
+}
+
+svg.menu.outer {
+    transform: scale(0.88);
+    opacity: 0.35;
+    visibility: visible;
+    filter: blur(0.5px);
+}
+
+/* Sector slices */
+svg.menu > g > path.sector-slice,
+svg.menu > g.dummy > path.sector-slice {
+    fill: var(--rx-surface-sector);
+    stroke: var(--rx-outline);
+    stroke-width: 0.28;
+    transition: fill 0.15s ease, stroke 0.15s ease, filter 0.15s ease;
+}
+
+svg.menu > g.dummy > path.sector-slice {
+    fill: rgba(33, 31, 38, 0.35);
+    stroke: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+}
+
+svg.menu > g.sector {
+    cursor: pointer;
+}
+
+svg.menu > g.sector:hover > path.sector-slice {
+    fill: var(--rx-surface-hover);
+    stroke: var(--rx-outline-accent);
+}
+
+svg.menu > g.sector.selected > path.sector-slice {
+    fill: var(--rx-primary-dim);
+    stroke: var(--rx-primary);
+    stroke-width: 0.4;
+    filter: drop-shadow(0 0 4px var(--rx-primary-glow));
+}
+
+svg.menu > g.sector > text.sector-label,
+svg.menu > g.sector > text {
+    font-family: var(--font);
+    font-size: var(--menu-sector-font-size);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    fill: var(--rx-on-surface-muted);
+    pointer-events: none;
+    transition: fill 0.15s ease;
+}
+
+svg.menu > g.sector:hover > text,
+svg.menu > g.sector.selected > text {
+    fill: var(--rx-on-surface);
+}
+
+svg.menu > g.sector.selected > text {
+    fill: var(--rx-on-primary);
+}
+
+/* Icons embedded in sectors */
+svg.menu > g.sector .menu-icon,
+svg.menu > g.sector .menu-icon path {
+    fill: var(--rx-on-surface-muted);
+    transition: fill 0.15s ease;
+}
+
+svg.menu > g.sector:hover .menu-icon,
+svg.menu > g.sector:hover .menu-icon path,
+svg.menu > g.sector.selected .menu-icon,
+svg.menu > g.sector.selected .menu-icon path {
+    fill: var(--rx-primary);
+}
+
+/* Center close / back */
+svg.menu > g.center > circle.center-ring {
+    fill: var(--rx-surface-raised);
+    stroke: var(--rx-outline);
+    stroke-width: 0.35;
+    cursor: pointer;
+    transition: fill 0.15s ease, stroke 0.15s ease, filter 0.15s ease;
+}
+
+svg.menu > g.center:hover > circle.center-ring {
+    fill: var(--rx-primary-dim);
+    stroke: var(--rx-primary);
+    filter: drop-shadow(0 0 8px var(--rx-primary-glow));
+}
+
+svg.menu > g.center > text,
+svg.menu > g.center .menu-icon,
+svg.menu > g.center .menu-icon path {
+    fill: var(--rx-on-surface-muted);
+    font-family: var(--font);
+    font-size: var(--menu-center-font-size);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+svg.menu > g.center:hover > text,
+svg.menu > g.center:hover .menu-icon,
+svg.menu > g.center:hover .menu-icon path {
+    fill: var(--rx-primary);
+}
